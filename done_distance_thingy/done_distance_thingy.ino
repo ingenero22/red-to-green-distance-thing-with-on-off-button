@@ -15,10 +15,10 @@ Button is external, and is connected to pin D2.
 #define LED_B 11
 #define BUTTON 2
 
-int nButtonState = 0;  //buton stats for latching
+int nButtonState = 0;  //buton states for latching
 int oButtonState = 0;
-int rw = 0;  // red bulbe state for colour gradient
-int gw = 0;
+int rw = 0;  // red bulb state for colour gradient
+int gw = 0; // green bulb state for colour gradient
 bool runstate = LOW;  // bool for working state
 const byte triggerPin = 5;
 const byte echoPin = 4;
@@ -39,27 +39,27 @@ void setup() {
 void loop() {
 
   nButtonState = digitalRead(BUTTON);  //get button state
-  if (nButtonState != oButtonState)    // if its diffrent
+  if (nButtonState != oButtonState)    // if its diffrent than last loop
   {
-    oButtonState = nButtonState;  //make note of the state
+    oButtonState = nButtonState;  //make note of the state for next loop
 
     if (nButtonState == LOW)  //if button is pressed
     {
-    runstate = !runstate; //switch runstate
+    runstate = !runstate; //switch runstate bool
     }
   }
-  if (runstate == 1) { //if runstate is true
-    double* distance = HCSR04.measureDistanceMm();
-    Serial.print(distance[0]); //print distance on serial port
+  if (runstate == 1) { //if runstate is true high
+    double* distance = HCSR04.measureDistanceMm(); //set distance to input from sensor
+    Serial.print(distance[0]); //print input from sensor on serial port
 
     Serial.println(" mm"); //print milli meters 
     if (distance[0] >= 0 && distance[0] <= 1000) { //if distance is inbetween 0 and 1000mm
-      rw = map(distance[0], 700, 0, 0, 255); //create intesity numbers for red 700mm = 0 intensity 0mm = 255 or full
+      rw = map(distance[0], 700, 0, 0, 255); //using number in distance create intesity numbers for red 700mm = 0 intensity 0mm = 255 or full
       gw = map(distance[0], 100, 1000, 0, 255); //create intesity numbers for green 100mm = 0 intensity 1000mm = 255 or full
-      gw = constrain(gw, 0, 255);//stop roll over
-      rw = constrain(rw, 0, 255);//stop roll over
+      gw = constrain(gw, 0, 255); //stop roll over 
+      rw = constrain(rw, 0, 255); //stop roll over
       //Serial.print( gw ); 
-      analogWrite(LED_R, rw);//send rw intesity to red led
+      analogWrite(LED_R, rw); //send rw intesity to red led
       analogWrite(LED_G, gw);
       digitalWrite(LED_B, LOW); //make sure blue is off
       delay(200); //delay before reset
@@ -81,7 +81,7 @@ void loop() {
     }
   } else { //if runstate is off
     Serial.print("off \n"); //print off on serial port and stop it from printing offoff...
-    digitalWrite(LED_B, LOW); //make sure lights are off
+    digitalWrite(LED_B, LOW); //make sure led is off
     digitalWrite(LED_R, LOW);
     digitalWrite(LED_G, LOW);
     delay(200); //delay before reset
