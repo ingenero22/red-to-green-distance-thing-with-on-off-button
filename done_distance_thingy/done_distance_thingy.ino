@@ -8,6 +8,12 @@ Red is connected to pin D9
 Green is connected to pin D10
 Blue is connected to pin D11
 Button is external, and is connected to pin D2.
+
+aim
+have a distance sensor output as a colour graident between red and green 
+the colors should go from green at 1m or 1000mm be a yellow colour at 500mm and be red at 100mm
+blue will be used to signify out side these numbers solid blue for above 1000mm and flashing blue if the sensor doesn't get a reading
+the button will trigger an on and off state 
 */
 #include <HCSR04.h>  //
 #define LED_R 9
